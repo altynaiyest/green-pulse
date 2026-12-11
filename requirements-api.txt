@@ -1,0 +1,9 @@
+# serving environment (pinned to the versions the model was trained and tested with, Python 3.13)
+fastapi==0.167.0
+uvicorn==0.54.0
+pydantic==2.13.5
+scikit-learn==1.9.1
+numpy>=2.2,<3
+pandas>=2.2,<4
+scipy>=1.13
+joblib>=1.4

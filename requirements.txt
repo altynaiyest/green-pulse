@@ -1,0 +1,14 @@
+# full environment: notebooks, training, tests (Python 3.13)
+-r requirements-api.txt
+torch>=2.2           # CPU build is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+umap-learn>=0.5.6
+imbalanced-learn>=0.12
+matplotlib>=3.8
+seaborn>=0.13
+mlflow>=2.14
+jupyter
+jupytext
+nbconvert
+httpx
+pytest>=8
+ruff>=0.6
