@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install ruff
+      - run: ruff check src tests scripts
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements-api.txt pytest httpx
+      - name: Check the committed model loads and passes the tests
+        run: pytest -q
+      - name: Re-train from raw data (reproducibility smoke test)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python scripts/train.py --no-mlflow --version ci
+          pytest -q tests/test_api.py
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t green-pulse:${{ github.sha }} .
+      - name: Smoke-test the container
+        run: |
+          docker run -d -p 8000:8000 --name gp green-pulse:${{ github.sha }}
+          for i in $(seq 1 20); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf -X POST localhost:8000/predict -H 'content-type: application/json' \
+            -d '{"pm25":180,"pm10":210,"so2":35,"no2":90,"co":2500,"o3":15,"temp":-2,"pres":1025,"dewp":-8,"rain":0,"wspm":1.1,"night_noon_ratio":1.3}'
