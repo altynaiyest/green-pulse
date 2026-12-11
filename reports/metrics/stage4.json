@@ -1,0 +1,242 @@
+{
+  "drift_scenarios": {
+    "dropout_low": {
+      "psi": 2.1186,
+      "psi_sd": 0.0,
+      "ks_p": 0.0067,
+      "detected": 1.0,
+      "alert_rate": 0.3667,
+      "recall": 0.65
+    },
+    "gain": {
+      "psi": 1.1452,
+      "psi_sd": 0.0,
+      "ks_p": 0.0,
+      "detected": 1.0,
+      "alert_rate": 0.45,
+      "recall": 0.8
+    },
+    "healthy": {
+      "psi": 0.3271,
+      "psi_sd": 0.0,
+      "ks_p": 0.0222,
+      "detected": 0.0,
+      "alert_rate": 0.3667,
+      "recall": 0.65
+    },
+    "noise": {
+      "psi": 0.4613,
+      "psi_sd": 0.2237,
+      "ks_p": 0.0435,
+      "detected": 0.4,
+      "alert_rate": 0.3567,
+      "recall": 0.64
+    },
+    "stuck": {
+      "psi": 8.2934,
+      "psi_sd": 0.0,
+      "ks_p": 0.0,
+      "detected": 1.0,
+      "alert_rate": 0.0333,
+      "recall": 0.05
+    }
+  },
+  "seasonal_false_alarm": {
+    "full_year_ref": {
+      "PM2.5": {
+        "psi": 0.573,
+        "ks_stat": 0.2304,
+        "ks_p": 0.0627,
+        "status": "warn"
+      },
+      "PM10": {
+        "psi": 1.0528,
+        "ks_stat": 0.1992,
+        "ks_p": 0.1486,
+        "status": "warn"
+      },
+      "CO": {
+        "psi": 0.4564,
+        "ks_stat": 0.1937,
+        "ks_p": 0.1708,
+        "status": "warn"
+      },
+      "NO2": {
+        "psi": 0.3095,
+        "ks_stat": 0.1888,
+        "ks_p": 0.1928,
+        "status": "warn"
+      },
+      "TEMP": {
+        "psi": 5.893,
+        "ks_stat": 0.7618,
+        "ks_p": 0.0,
+        "status": "alert"
+      },
+      "WSPM": {
+        "psi": 0.2116,
+        "ks_stat": 0.1802,
+        "ks_p": 0.2363,
+        "status": "warn"
+      }
+    },
+    "month_ref": {
+      "PM2.5": {
+        "psi": 1.1332,
+        "ks_stat": 0.2149,
+        "ks_p": 0.1056,
+        "status": "warn"
+      },
+      "PM10": {
+        "psi": 1.0483,
+        "ks_stat": 0.202,
+        "ks_p": 0.1481,
+        "status": "warn"
+      },
+      "CO": {
+        "psi": 0.2557,
+        "ks_stat": 0.1443,
+        "ks_p": 0.509,
+        "status": "warn"
+      },
+      "NO2": {
+        "psi": 0.1758,
+        "ks_stat": 0.1048,
+        "ks_p": 0.86,
+        "status": "warn"
+      },
+      "TEMP": {
+        "psi": 1.0794,
+        "ks_stat": 0.1711,
+        "ks_p": 0.304,
+        "status": "warn"
+      },
+      "WSPM": {
+        "psi": 0.2011,
+        "ks_stat": 0.0981,
+        "ks_p": 0.9062,
+        "status": "warn"
+      }
+    }
+  },
+  "gradual_detection_day": {
+    "mean": 45.6,
+    "sd": 7.402702209328699,
+    "n": 5
+  },
+  "gradual_detail": [
+    {
+      "station": "Dongsi",
+      "detection_day": 37,
+      "bias_at_detection_pct": 37
+    },
+    {
+      "station": "Tiantan",
+      "detection_day": 51,
+      "bias_at_detection_pct": 51
+    },
+    {
+      "station": "Guanyuan",
+      "detection_day": 38,
+      "bias_at_detection_pct": 38
+    },
+    {
+      "station": "Wanliu",
+      "detection_day": 51,
+      "bias_at_detection_pct": 51
+    },
+    {
+      "station": "Aotizhongxin",
+      "detection_day": 51,
+      "bias_at_detection_pct": 51
+    }
+  ],
+  "neighbour_ratio": {
+    "sensor fault (+40 % at Dongsi only)": {
+      "psi_raw_PM2.5": 1.1452400457406695,
+      "status_raw": "alert",
+      "psi_neighbour_ratio": 7.689095185696798,
+      "status_ratio": "alert"
+    },
+    "real pollution rise (+40 % at all stations)": {
+      "psi_raw_PM2.5": 1.1452400457406695,
+      "status_raw": "alert",
+      "psi_neighbour_ratio": 0.9760089963742097,
+      "status_ratio": "alert"
+    }
+  },
+  "monthly_performance": [
+    {
+      "date": "2016-03-01",
+      "recall": 0.59,
+      "precision": 0.582,
+      "pos": 78
+    },
+    {
+      "date": "2016-04-01",
+      "recall": 0.0,
+      "precision": 0.0,
+      "pos": 23
+    },
+    {
+      "date": "2016-05-01",
+      "recall": 0.0,
+      "precision": 0.0,
+      "pos": 5
+    },
+    {
+      "date": "2016-06-01",
+      "recall": 0.0,
+      "precision": NaN,
+      "pos": 1
+    },
+    {
+      "date": "2016-07-01",
+      "recall": 0.0,
+      "precision": 0.0,
+      "pos": 1
+    },
+    {
+      "date": "2016-08-01",
+      "recall": NaN,
+      "precision": NaN,
+      "pos": 0
+    },
+    {
+      "date": "2016-09-01",
+      "recall": 0.273,
+      "precision": 1.0,
+      "pos": 22
+    },
+    {
+      "date": "2016-10-01",
+      "recall": 0.352,
+      "precision": 0.475,
+      "pos": 54
+    },
+    {
+      "date": "2016-11-01",
+      "recall": 0.5,
+      "precision": 0.46,
+      "pos": 80
+    },
+    {
+      "date": "2016-12-01",
+      "recall": 0.785,
+      "precision": 0.654,
+      "pos": 135
+    },
+    {
+      "date": "2017-01-01",
+      "recall": 0.724,
+      "precision": 0.664,
+      "pos": 98
+    },
+    {
+      "date": "2017-02-01",
+      "recall": 0.739,
+      "precision": 0.5,
+      "pos": 46
+    }
+  ]
+}
